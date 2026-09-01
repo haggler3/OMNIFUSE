@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Data & Datasets (keep large data and point clouds out of git)
+data/
+datasets/
+*.bin
+*.pcd
+*.las
+*.laz
+*.tar
+*.tar.gz
+*.zip
+
+# Checkpoints, Model Weights & Logs
+checkpoints/
+weights/
+runs/
+wandb/
+outputs/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# IDEs & System
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
