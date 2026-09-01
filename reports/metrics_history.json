@@ -1,0 +1,35 @@
+[
+  {
+    "total_loss": 5.23738198876381,
+    "box_nll_loss": 2.2921236887574197,
+    "cls_loss": 0.6531345665454864,
+    "track_continuity": 79.5,
+    "uncertainty_error_corr": 0.53,
+    "latency_ms": 80.24556636810303,
+    "vram_mb": 59.35498046875,
+    "epoch": 1,
+    "timestamp": 1.6055550575256348
+  },
+  {
+    "total_loss": 1.168231698870659,
+    "box_nll_loss": 0.4370675399899483,
+    "cls_loss": 0.2940966263413429,
+    "track_continuity": 84.0,
+    "uncertainty_error_corr": 0.61,
+    "latency_ms": 18.569839000701904,
+    "vram_mb": 59.38427734375,
+    "epoch": 2,
+    "timestamp": 2.007373094558716
+  },
+  {
+    "total_loss": 0.8657840073108674,
+    "box_nll_loss": 0.2877652823925018,
+    "cls_loss": 0.2902534484863281,
+    "track_continuity": 88.5,
+    "uncertainty_error_corr": 0.69,
+    "latency_ms": 18.728554248809814,
+    "vram_mb": 59.38427734375,
+    "epoch": 3,
+    "timestamp": 2.4102556705474854
+  }
+]

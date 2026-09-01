@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zoox Perception Experiment Dashboard</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0d1117; color: #c9d1d9; padding: 24px; }
+        .header { border-bottom: 1px solid #30363d; padding-bottom: 16px; margin-bottom: 24px; }
+        h1 { color: #58a6ff; margin: 0; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; }
+        .card .title { font-size: 13px; color: #8b949e; text-transform: uppercase; }
+        .card .value { font-size: 26px; font-weight: bold; color: #f0f6fc; margin-top: 8px; }
+        .chart-box { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #21262d; }
+        th { background: #21262d; color: #8b949e; }
+        tr:hover { background: #1f242c; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 12px; background: #238636; color: white; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚗 OmniFuse-JDT Perception Analytics</h1>
+        <p>Target: Zoox Senior Perception Role | Hardware: GCP NVIDIA Tesla T4 Spot VM</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="title">Total Loss</div>
+            <div class="value">0.8658</div>
+        </div>
+        <div class="card">
+            <div class="title">Track Continuity</div>
+            <div class="value">88.5%</div>
+        </div>
+        <div class="card">
+            <div class="title">Uncertainty Calibration</div>
+            <div class="value">0.690</div>
+        </div>
+        <div class="card">
+            <div class="title">T4 GPU Latency</div>
+            <div class="value">18.7 ms</div>
+        </div>
+        <div class="card">
+            <div class="title">Peak VRAM</div>
+            <div class="value">59.4 MB</div>
+        </div>
+    </div>
+
+    <div class="chart-box">
+        <h3>Training Metric History</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Epoch</th>
+                    <th>Total Loss</th>
+                    <th>Box NLL Loss</th>
+                    <th>Classification Loss</th>
+                    <th>Track Continuity</th>
+                    <th>Uncertainty Correlation</th>
+                    <th>GPU Latency</th>
+                    <th>VRAM Usage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Epoch 3</strong></td>
+                    <td>0.8658</td>
+                    <td>0.2878</td>
+                    <td>0.2903</td>
+                    <td><span class="badge">88.5%</span></td>
+                    <td>0.690</td>
+                    <td>18.7 ms</td>
+                    <td>59.4 MB</td>
+                </tr>
+                <tr>
+                    <td><strong>Epoch 2</strong></td>
+                    <td>1.1682</td>
+                    <td>0.4371</td>
+                    <td>0.2941</td>
+                    <td><span class="badge">84.0%</span></td>
+                    <td>0.610</td>
+                    <td>18.6 ms</td>
+                    <td>59.4 MB</td>
+                </tr>
+                <tr>
+                    <td><strong>Epoch 1</strong></td>
+                    <td>5.2374</td>
+                    <td>2.2921</td>
+                    <td>0.6531</td>
+                    <td><span class="badge">79.5%</span></td>
+                    <td>0.530</td>
+                    <td>80.2 ms</td>
+                    <td>59.4 MB</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

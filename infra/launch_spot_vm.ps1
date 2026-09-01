@@ -31,12 +31,11 @@ gcloud compute instances create $InstanceName `
     --accelerator="type=nvidia-tesla-t4,count=1" `
     --provisioning-model=SPOT `
     --instance-termination-action=STOP `
-    --image-family=common-cu121-debian-11-py310 `
-    --image-project=deeplearning-platform-release `
+    --image-family="pytorch-2-9-cu129-ubuntu-2204-nvidia-580" `
+    --image-project="deeplearning-platform-release" `
     --maintenance-policy=TERMINATE `
     --boot-disk-size="${BootDiskSizeGb}GB" `
     --boot-disk-type="pd-balanced" `
-    --metadata="install-nvidia-driver=True" `
     --scopes="cloud-platform"
 
 if ($LASTEXITCODE -eq 0) {
