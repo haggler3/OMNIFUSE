@@ -128,12 +128,22 @@ python -m unittest tests/test_integration.py
 
 The project includes one-command automation scripts for provisioning and running on GCP Spot T4 instances:
 
-### 1. Launch Spot T4 VM (NVIDIA Driver 580, CUDA 13, PyTorch 2.9)
+### 1. Launch via PowerShell Script (NVIDIA Driver 580, CUDA 13, PyTorch 2.9)
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\infra\launch_spot_vm.ps1
 ```
 
-### 2. Spot VM Preemption Handler
+### 2. Launch via Terraform (Reproducible Infrastructure as Code)
+A full Terraform configuration is provided in [`infra/terraform/`](infra/terraform/):
+```bash
+cd infra/terraform
+cp terraform.tfvars.example terraform.tfvars
+# Update project_id, then deploy:
+terraform init
+terraform apply
+```
+
+### 3. Spot VM Preemption Handler
 The daemon ([`infra/spot_preemption_daemon.py`](infra/spot_preemption_daemon.py)) runs continuously on the Spot VM, polling the Google Cloud metadata server (`http://metadata.google.internal/computeMetadata/v1/instance/preempted`). Upon receiving the 30-second preemption warning, it automatically snapshots the active PyTorch checkpoint and syncs weights to Google Cloud Storage (GCS).
 
 ---
@@ -145,7 +155,12 @@ Perception/
 ├── configs/                          # Hyperparameters and cloud specs
 ├── infra/
 │   ├── launch_spot_vm.ps1            # 1-command Spot VM provisioning
-│   └── spot_preemption_daemon.py     # Fault-tolerant GCS checkpoint sync
+│   ├── spot_preemption_daemon.py     # Fault-tolerant GCS checkpoint sync
+│   └── terraform/                    # Terraform Infrastructure as Code (IaC)
+│       ├── main.tf                   # Compute instance & GCS bucket resources
+│       ├── variables.tf              # Input variables
+│       ├── outputs.tf                # Public IP & SSH commands
+│       └── README.md                 # Terraform deployment guide
 ├── perception/
 │   ├── datasets/
 │   │   └── kitti_tracking.py         # Multi-modal dataloader & calibration
