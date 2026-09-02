@@ -55,13 +55,35 @@ An end-to-end multi-modal perception system engineered for next-generation auton
 
 ## 🎨 Perception Diagnostics & Visual Analytics
 
-The pipeline generates multi-panel diagnostics for sensor and downstream model verification:
+The pipeline generates an end-to-end multi-panel diagnostic and calibration suite for sensor and downstream model verification:
 
-1. **Camera Sensor Overlay**: Calibrated LiDAR depth points projected onto the RGB camera stream with **3D wireframe bounding boxes (8 vertices, 12 edges, heading indicators)**.
-2. **Bird’s-Eye-View (BEV) Radar**: Ego vehicle trajectory, actor trails, velocity vectors, and **1-sigma & 2-sigma orange covariance uncertainty ellipses** for the Zoox Motion Planner.
-3. **64-d Planner Latent Semantic Space**: 2D PCA projection of object latents demonstrating clear clustering of vehicular, pedestrian, and cyclist intents.
+### 1. Multi-Modal 3D Perception & Zoox Planner Interface
+- **Camera Sensor Overlay**: Calibrated LiDAR depth points projected onto the RGB camera stream with **3D wireframe bounding boxes (8 vertices, 12 edges, heading indicators)**.
+- **Bird’s-Eye-View (BEV) Radar**: Ego vehicle trajectory, actor trails, velocity vectors, and **1-sigma & 2-sigma orange covariance uncertainty ellipses** for the Zoox Motion Planner.
+- **64-d Planner Latent Semantic Space**: 2D PCA projection of object latents demonstrating clear clustering of vehicular, pedestrian, and cyclist intents.
 
 ![Perception Diagnostic](reports/visualizations/tracking_uncertainty_demo.png)
+
+---
+
+### 2. Multi-Epoch Training Convergence (15 Epochs on Tesla T4)
+Convergence curves for Total Multi-Task Loss, 3D Bounding Box Gaussian NLL Loss, Track Continuity (MOTA %), and Uncertainty-to-Error Pearson correlation $r$:
+
+![Training Curves](reports/visualizations/training_loss_curves.png)
+
+---
+
+### 3. Aleatoric Uncertainty Calibration (Reliability Diagram)
+Compares predicted spatial uncertainty $\sigma$ against empirical bounding box error $\|y - \mu\|$, proving that the model's predicted covariance accurately reflects real-world spatial error:
+
+![Uncertainty Calibration](reports/visualizations/uncertainty_calibration_diagram.png)
+
+---
+
+### 4. Sequential Multi-Frame Tracking Filmstrip
+Tracks actors continuously across consecutive frames ($t = 0.0\text{s} \to t = 7.5\text{s}$) with persistent query identity retention:
+
+![Sequential Tracking Filmstrip](reports/visualizations/sequential_tracking_strip.png)
 
 ---
 
