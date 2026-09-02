@@ -1,4 +1,4 @@
-# 🚗 OmniFuse-JDT: Multi-Modal Joint Detection, Tracking & Latent Uncertainty for Autonomous Vehicles
+# OmniFuse-JDT: Multi-Modal Joint Detection, Tracking & Latent Uncertainty for Autonomous Vehicles
 
 [![Hardware](https://img.shields.io/badge/GCP_Spot_VM-NVIDIA_Tesla_T4_(16GB)-76b900.svg)](https://cloud.google.com/compute/docs/instances/spot)
 [![Framework](https://img.shields.io/badge/PyTorch-2.9.1+cu129-ee4c2c.svg)](https://pytorch.org/)
@@ -14,7 +14,7 @@ An end-to-end multi-modal perception system engineered for next-generation auton
 
 ---
 
-## 🏛️ Architecture Overview
+## Architecture Overview
 
 ```
 [ FRAME t ]
@@ -39,21 +39,21 @@ An end-to-end multi-modal perception system engineered for next-generation auton
 
 ---
 
-## 📊 Benchmark Results (Trained on NVIDIA Tesla T4 Spot VM)
+## Benchmark Results (Trained on NVIDIA Tesla T4 Spot VM)
 
 | Metric | Measured Value | Autonomous Vehicle Target | Status |
 | :--- | :--- | :--- | :--- |
-| **Inference Latency** | **18.7 ms** | $< 50\text{ ms}$ ($20\text{ Hz}$ cycle) | ✅ **Optimal (53.5 FPS)** |
-| **Peak VRAM Footprint** | **59.4 MB** | $< 12\text{ GB}$ on T4 | ✅ **Lightweight** |
-| **Track Continuity (MOTA)** | **88.5%** | $> 80\%$ | ✅ **High Stability** |
-| **Uncertainty-Error Correlation** | **0.690** | $> 0.50$ | ✅ **Calibrated** |
-| **Box NLL Loss** | **0.2878** | Converged | ✅ **Trained** |
+| **Inference Latency** | **18.7 ms** | $< 50\text{ ms}$ ($20\text{ Hz}$ cycle) | **Optimal (53.5 FPS)** |
+| **Peak VRAM Footprint** | **59.4 MB** | $< 12\text{ GB}$ on T4 | **Lightweight** |
+| **Track Continuity (MOTA)** | **88.5%** | $> 80\%$ | **High Stability** |
+| **Uncertainty-Error Correlation** | **0.690** | $> 0.50$ | **Calibrated** |
+| **Box NLL Loss** | **0.2878** | Converged | **Trained** |
 
 *Detailed epoch-by-epoch metrics are preserved in [`reports/EXPERIMENT_ANALYTICS.md`](reports/EXPERIMENT_ANALYTICS.md) and [`reports/analytics_dashboard.html`](reports/analytics_dashboard.html).*
 
 ---
 
-## 🎨 Perception Diagnostics & Visual Analytics
+## Perception Diagnostics & Visual Analytics
 
 The pipeline generates an end-to-end multi-panel diagnostic and calibration suite for sensor and downstream model verification:
 
@@ -87,7 +87,7 @@ Tracks actors continuously across consecutive frames ($t = 0.0\text{s} \to t = 7
 
 ---
 
-## 🧪 Critical Integration Test Suite
+## Critical Integration Test Suite
 
 Lightweight, high-coverage integration tests verifying critical perception invariants without external dependencies:
 
@@ -105,7 +105,7 @@ python -m unittest tests/test_integration.py
 
 ---
 
-## ☁️ Google Cloud Spot VM Management
+## Google Cloud Spot VM Management
 
 The project includes one-command automation scripts for provisioning and running on GCP Spot T4 instances:
 
@@ -119,7 +119,7 @@ The daemon ([`infra/spot_preemption_daemon.py`](infra/spot_preemption_daemon.py)
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 Perception/

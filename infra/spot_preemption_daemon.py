@@ -45,7 +45,7 @@ def main():
 
     while True:
         if check_preemption():
-            logging.warning("⚠️ PREEMPTION WARNING RECEIVED! VM will terminate in ~30 seconds.")
+            logging.warning("PREEMPTION WARNING RECEIVED! VM will terminate in ~30 seconds.")
             # Trigger emergency checkpoint save
             sync_checkpoints_to_gcs(gcs_bucket=gcs_bucket)
             # Notify training processes via SIGUSR1 or SIGTERM

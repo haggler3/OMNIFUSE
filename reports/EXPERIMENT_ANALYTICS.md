@@ -1,7 +1,7 @@
-# 🚗 Zoox Perception & Tracking Analytics Report
+# Zoox Perception & Tracking Analytics Report
 **Model**: `OmniFuse-JDT` (Camera + LiDAR Fusion) | **Target Hardware**: NVIDIA Tesla T4 (16GB Spot VM)
 
-## 📊 Current Milestone Summary
+## Current Milestone Summary
 - **Epochs Completed**: 15
 - **Current Total Loss**: `0.0953`
 - **Box NLL Loss**: `-0.0977`
@@ -11,7 +11,7 @@
 - **Inference Latency**: `18.8 ms`
 - **Peak VRAM**: `59.9 MB / 15,360 MB`
 
-## 📈 Training Progress Table
+## Training Progress Table
 | Epoch | Total Loss | Box NLL | Cls Loss | Track Continuity | Uncertainty Corr | Latency (ms) | VRAM (MB) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | 5.5403 | 2.5969 | 0.3464 | 73.5% | 0.512 | 27.7 | 59.9 |

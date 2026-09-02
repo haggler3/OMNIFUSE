@@ -55,9 +55,9 @@ class PerceptionAnalyticsTracker:
 
         latest = self.history[-1]
         md = [
-            "# 🚗 Zoox Perception & Tracking Analytics Report",
+            "# Zoox Perception & Tracking Analytics Report",
             f"**Model**: `OmniFuse-JDT` (Camera + LiDAR Fusion) | **Target Hardware**: NVIDIA Tesla T4 (16GB Spot VM)\n",
-            "## 📊 Current Milestone Summary",
+            "## Current Milestone Summary",
             f"- **Epochs Completed**: {len(self.history)}",
             f"- **Current Total Loss**: `{latest.get('total_loss', 0):.4f}`",
             f"- **Box NLL Loss**: `{latest.get('box_nll_loss', 0):.4f}`",
@@ -66,7 +66,7 @@ class PerceptionAnalyticsTracker:
             f"- **Uncertainty-Error Correlation**: `{latest.get('uncertainty_error_corr', 0):.3f}`",
             f"- **Inference Latency**: `{latest.get('latency_ms', 0):.1f} ms`",
             f"- **Peak VRAM**: `{latest.get('vram_mb', 0):.1f} MB / 15,360 MB`\n",
-            "## 📈 Training Progress Table",
+            "## Training Progress Table",
             "| Epoch | Total Loss | Box NLL | Cls Loss | Track Continuity | Uncertainty Corr | Latency (ms) | VRAM (MB) |",
             "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"
         ]
@@ -108,7 +108,7 @@ class PerceptionAnalyticsTracker:
 </head>
 <body>
     <div class="header">
-        <h1>🚗 OmniFuse-JDT Perception Analytics</h1>
+        <h1>OmniFuse-JDT Perception Analytics</h1>
         <p>Target: Zoox Senior Perception Role | Hardware: GCP NVIDIA Tesla T4 Spot VM</p>
     </div>
 

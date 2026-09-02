@@ -154,7 +154,7 @@ class PerceptionVisualizer:
                 bbox=dict(boxstyle="round,pad=0.3", fc="#000000", ec=color, lw=1.2, alpha=0.85)
             )
 
-        ax_cam.set_title("📷 Camera View + Calibrated LiDAR + 3D Wireframes", color="#ffffff", fontsize=11, fontweight="bold", pad=10)
+        ax_cam.set_title("Camera View + Calibrated LiDAR + 3D Wireframes", color="#ffffff", fontsize=11, fontweight="bold", pad=10)
         ax_cam.set_xlim(0, W)
         ax_cam.set_ylim(H, 0)
         ax_cam.axis("off")
@@ -226,7 +226,7 @@ class PerceptionVisualizer:
         ax_bev.set_ylim(-5, 45)
         ax_bev.set_xlabel("Lateral Offset (m)", color="#8b949e", fontsize=9)
         ax_bev.set_ylabel("Longitudinal Distance (m)", color="#8b949e", fontsize=9)
-        ax_bev.set_title("🗺️ BEV Tracking & Aleatoric Covariances Σ (Zoox Planner)", color="#ffffff", fontsize=11, fontweight="bold", pad=10)
+        ax_bev.set_title("BEV Tracking & Aleatoric Covariances Sigma (Zoox Planner)", color="#ffffff", fontsize=11, fontweight="bold", pad=10)
         ax_bev.tick_params(colors="#8b949e")
         ax_bev.grid(True, color="#1c2128", linestyle="--")
 
@@ -262,7 +262,7 @@ class PerceptionVisualizer:
             ax_lat.add_patch(circle)
             ax_lat.text(center[0], center[1] + 1.6, f"{class_names[c]} Cluster", color=class_colors[c], fontsize=9, fontweight="bold", ha="center")
 
-        ax_lat.set_title("🧠 64-d Planner Latent Semantic Space", color="#ffffff", fontsize=11, fontweight="bold", pad=10)
+        ax_lat.set_title("64-d Planner Latent Semantic Space", color="#ffffff", fontsize=11, fontweight="bold", pad=10)
         ax_lat.set_xlabel("Principal Component 1 (Kinematics & Shape)", color="#8b949e", fontsize=9)
         ax_lat.set_ylabel("Principal Component 2 (Intent & Dynamics)", color="#8b949e", fontsize=9)
         ax_lat.tick_params(colors="#8b949e")

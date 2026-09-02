@@ -66,7 +66,7 @@ def test_pipeline():
         print(f"\nForward pass latency: {t_elapsed:.2f} ms")
         print(f"Peak VRAM consumption: {vram_mb:.2f} MB (T4 has 15,360 MB available)")
     
-    print("\n✅ Verification SUCCESSFUL! Model is ready for KITTI tracking sequences.")
+    print("\nVerification SUCCESSFUL! Model is ready for KITTI tracking sequences.")
 
 if __name__ == "__main__":
     test_pipeline()

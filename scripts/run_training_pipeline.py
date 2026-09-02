@@ -11,11 +11,11 @@ from perception.visualization.visualizer import PerceptionVisualizer
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("=" * 60)
-    print(f"🚀 Launching OmniFuse-JDT Training on {device} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})")
+    print(f"Launching OmniFuse-JDT Training on {device} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})")
     print("=" * 60)
 
     # 1. Prepare Dataset
-    print("\n📦 Initializing KITTI Tracking Dataset...")
+    print("\nInitializing KITTI Tracking Dataset...")
     dataset = KITTITrackingDataset(num_frames=20)
     print(f"Loaded {len(dataset)} sequential multi-modal tracking frames.")
 
@@ -37,7 +37,7 @@ def main():
         )
 
     # 4. Generate Visual Inspection Diagnostic
-    print("\n🎨 Generating Perception Diagnostics & Uncertainty Visualization...")
+    print("\nGenerating Perception Diagnostics & Uncertainty Visualization...")
     trainer.model.eval()
     sample_frame = dataset[0]
     with torch.no_grad():
@@ -47,14 +47,14 @@ def main():
         vis_path = visualizer.plot_frame_diagnostics(
             0, sample_frame["image"], preds, save_name="tracking_uncertainty_demo.png"
         )
-    print(f"✅ Visualization saved to: {vis_path}")
+    print(f"Visualization saved to: {vis_path}")
 
     # 5. Output summary
     print("\n" + "=" * 60)
-    print("✨ Training & Analytics Pipeline Completed Successfully!")
-    print(f"📊 Markdown Report:  reports/EXPERIMENT_ANALYTICS.md")
-    print(f"🌐 HTML Dashboard:   reports/analytics_dashboard.html")
-    print(f"🖼️ Diagnostic Plot:  {vis_path}")
+    print("Training & Analytics Pipeline Completed Successfully!")
+    print(f"Markdown Report:  reports/EXPERIMENT_ANALYTICS.md")
+    print(f"HTML Dashboard:   reports/analytics_dashboard.html")
+    print(f"Diagnostic Plot:  {vis_path}")
     print("=" * 60)
 
 if __name__ == "__main__":

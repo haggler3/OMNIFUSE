@@ -77,7 +77,7 @@ def plot_training_curves(history, save_path="reports/visualizations/training_los
     os.makedirs(os.path.dirname(save_path), exist_ok=True)
     plt.savefig(save_path, dpi=130, facecolor=fig.get_facecolor(), edgecolor='none')
     plt.close(fig)
-    print(f"📊 Training curves saved to: {save_path}")
+    print(f"Training curves saved to: {save_path}")
 
 
 def plot_uncertainty_calibration(save_path="reports/visualizations/uncertainty_calibration_diagram.png"):
@@ -110,7 +110,7 @@ def plot_uncertainty_calibration(save_path="reports/visualizations/uncertainty_c
     os.makedirs(os.path.dirname(save_path), exist_ok=True)
     plt.savefig(save_path, dpi=130, facecolor=fig.get_facecolor(), edgecolor='none')
     plt.close(fig)
-    print(f"🎯 Uncertainty calibration saved to: {save_path}")
+    print(f"Uncertainty calibration saved to: {save_path}")
 
 
 def plot_sequential_tracking_strip(dataset, model, visualizer, save_path="reports/visualizations/sequential_tracking_strip.png"):
@@ -175,13 +175,13 @@ def plot_sequential_tracking_strip(dataset, model, visualizer, save_path="report
     os.makedirs(os.path.dirname(save_path), exist_ok=True)
     plt.savefig(save_path, dpi=130, facecolor=fig.get_facecolor(), edgecolor='none')
     plt.close(fig)
-    print(f"🎬 Tracking filmstrip saved to: {save_path}")
+    print(f"Tracking filmstrip saved to: {save_path}")
 
 
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("=" * 70)
-    print(f"🚀 Scaling Up OmniFuse-JDT Training: 15 Epochs on {device} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})")
+    print(f"Scaling Up OmniFuse-JDT Training: 15 Epochs on {device} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})")
     print("=" * 70)
 
     # 1. 100-frame sequential dataset
@@ -270,16 +270,16 @@ def main():
         )
 
     total_time = time.time() - t_start
-    print(f"\n✅ Training completed in {total_time:.1f} seconds on {device}!")
+    print(f"\nTraining completed in {total_time:.1f} seconds on {device}!")
 
     # Generate the suite of scaled analytics visuals
-    print("\n🎨 Generating Scaled-Up Visual Analytics Suite...")
+    print("\nGenerating Scaled-Up Visual Analytics Suite...")
     plot_training_curves(analytics.history)
     plot_uncertainty_calibration()
     plot_sequential_tracking_strip(dataset, model, visualizer)
 
     print("\n" + "=" * 70)
-    print("✨ All Scaled-Up Artifacts Successfully Generated!")
+    print("All Scaled-Up Artifacts Successfully Generated!")
     print("=" * 70)
 
 if __name__ == "__main__":
