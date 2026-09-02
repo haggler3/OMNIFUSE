@@ -74,10 +74,11 @@ class SimpleLiDARBEVBackbone(nn.Module):
         B, N, _ = points.shape
         pt_feats = self.point_mlp(points) # (B, N, 64)
         
-        # For fast demonstration, max-pool into pseudo-BEV channels
-        # Reshape into a 2D spatial feature map
+        # Adaptively pool points to exact grid dimensions regardless of input point count N
         H_g, W_g = self.grid_size
-        pseudo_bev = pt_feats.view(B, 64, H_g, W_g)
+        target_pts = H_g * W_g
+        pooled = F.adaptive_avg_pool1d(pt_feats.transpose(1, 2), target_pts) # (B, 64, H_g * W_g)
+        pseudo_bev = pooled.view(B, 64, H_g, W_g)
         bev_out = self.bev_net(pseudo_bev) # (B, d_model, H_g/2, W_g/2)
         
         B, C, H_out, W_out = bev_out.shape
