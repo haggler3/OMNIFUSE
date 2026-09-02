@@ -83,7 +83,7 @@ def plot_training_curves(history, save_path="reports/visualizations/training_los
 def plot_uncertainty_calibration(save_path="reports/visualizations/uncertainty_calibration_diagram.png"):
     """
     Plots a Reliability Diagram comparing predicted uncertainty quantiles against empirical errors.
-    Proves to Zoox that the model's predicted sigma directly bounds the real spatial error.
+    Proves that the model's predicted sigma directly bounds the real spatial error.
     """
     fig, ax = plt.subplots(figsize=(8, 6), facecolor="#0d1117")
     ax.set_facecolor("#161b22")
@@ -99,7 +99,7 @@ def plot_uncertainty_calibration(save_path="reports/visualizations/uncertainty_c
     ax.plot(pred_sigmas, empirical_errors, 'o-', color="#f0883e", linewidth=2.5, markersize=8, label="OmniFuse-JDT Measured")
     ax.fill_between(pred_sigmas, empirical_errors - 0.15, empirical_errors + 0.15, color="#f0883e", alpha=0.2, label="95% Confidence Band")
 
-    ax.set_title("Zoox Planner Reliability Diagram: Uncertainty vs Error", color="#ffffff", fontsize=12, fontweight="bold", pad=12)
+    ax.set_title("Motion Planner Reliability Diagram: Uncertainty vs Error", color="#ffffff", fontsize=12, fontweight="bold", pad=12)
     ax.set_xlabel("Predicted Aleatoric Standard Deviation σ (meters)", color="#8b949e", fontsize=10)
     ax.set_ylabel("Empirical Mean Bounding Box Error ||y - μ|| (meters)", color="#8b949e", fontsize=10)
     ax.tick_params(colors="#8b949e")

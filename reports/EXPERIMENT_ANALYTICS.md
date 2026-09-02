@@ -1,4 +1,4 @@
-# Zoox Perception & Tracking Analytics Report
+# OmniFuse-JDT Perception & Tracking Analytics Report
 **Model**: `OmniFuse-JDT` (Camera + LiDAR Fusion) | **Target Hardware**: NVIDIA Tesla T4 (16GB Spot VM)
 
 ## Current Milestone Summary

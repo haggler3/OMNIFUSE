@@ -89,7 +89,7 @@ class PerceptionAnalyticsTracker:
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Zoox Perception Experiment Dashboard</title>
+    <title>OmniFuse-JDT Perception Experiment Dashboard</title>
     <style>
         body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0d1117; color: #c9d1d9; padding: 24px; }}
         .header {{ border-bottom: 1px solid #30363d; padding-bottom: 16px; margin-bottom: 24px; }}
@@ -109,7 +109,7 @@ class PerceptionAnalyticsTracker:
 <body>
     <div class="header">
         <h1>OmniFuse-JDT Perception Analytics</h1>
-        <p>Target: Zoox Senior Perception Role | Hardware: GCP NVIDIA Tesla T4 Spot VM</p>
+        <p>Target: Autonomous Driving Multi-Modal Stack | Hardware: GCP NVIDIA Tesla T4 Spot VM</p>
     </div>
 
     <div class="cards">

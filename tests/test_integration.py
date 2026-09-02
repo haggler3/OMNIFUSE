@@ -4,7 +4,7 @@ Tests key Autonomous Vehicle invariants:
 1. Sensor Fusion: Camera RGB + LiDAR 3D cross-attention dimension consistency
 2. Joint Detection & Tracking (JDT): Query propagation across time steps (t -> t+1)
 3. Aleatoric Uncertainty: Log-variance constraints & Gaussian NLL gradient behavior
-4. Zoox Planner Interface: 64-d Latent semantic embedding integrity
+4. Downstream Planner Interface: 64-d Latent semantic embedding integrity
 5. Calibration & Coordinate Geometry: 3D Velodyne to 2D Camera plane projection
 6. Preemption Resilience: Spot metadata response handling
 """
@@ -43,7 +43,7 @@ class TestPerceptionIntegration(unittest.TestCase):
         # Invariant 3: Uncertainty must be strictly positive standard deviations
         self.assertEqual(outputs["uncertainty_sigma"].shape, (B, 20, 7))
         self.assertTrue((outputs["uncertainty_sigma"] > 0).all())
-        # Invariant 4: Downstream Zoox Planner latents must be 64-dimensional
+        # Invariant 4: Downstream Planner latents must be 64-dimensional
         self.assertEqual(outputs["planner_latents"].shape, (B, 20, 64))
 
     def test_joint_tracking_temporal_query_propagation(self):

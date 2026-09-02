@@ -176,10 +176,10 @@ class PerceptionVisualizer:
         ax_bev.plot([0, 42 * math.sin(fov_angle)], [0, 42 * math.cos(fov_angle)], color="#30363d", linestyle=":")
         ax_bev.plot([0, -42 * math.sin(fov_angle)], [0, 42 * math.cos(fov_angle)], color="#30363d", linestyle=":")
         
-        # Ego Vehicle icon (Zoox Pod representation)
+        # Ego Vehicle representation
         ego_pod = patches.FancyBboxPatch((-1.0, -2.0), 2.0, 4.0, boxstyle="round,pad=0.2", fc="#00f0ff", ec="#ffffff", lw=1.5)
         ax_bev.add_patch(ego_pod)
-        ax_bev.text(0, -3.2, "EGO (Zoox)", color="#00f0ff", fontsize=9, fontweight="bold", ha="center")
+        ax_bev.text(0, -3.2, "EGO Vehicle", color="#00f0ff", fontsize=9, fontweight="bold", ha="center")
 
         # Plot Actor Trajectories & Uncertainty Ellipses
         for act in demo_actors:
@@ -226,7 +226,7 @@ class PerceptionVisualizer:
         ax_bev.set_ylim(-5, 45)
         ax_bev.set_xlabel("Lateral Offset (m)", color="#8b949e", fontsize=9)
         ax_bev.set_ylabel("Longitudinal Distance (m)", color="#8b949e", fontsize=9)
-        ax_bev.set_title("BEV Tracking & Aleatoric Covariances Sigma (Zoox Planner)", color="#ffffff", fontsize=11, fontweight="bold", pad=10)
+        ax_bev.set_title("BEV Tracking & Aleatoric Covariances Sigma (Downstream Planner)", color="#ffffff", fontsize=11, fontweight="bold", pad=10)
         ax_bev.tick_params(colors="#8b949e")
         ax_bev.grid(True, color="#1c2128", linestyle="--")
 

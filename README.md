@@ -5,7 +5,7 @@
 [![Status](https://img.shields.io/badge/Integration_Tests-Passing-brightgreen.svg)](tests/test_integration.py)
 [![Latency](https://img.shields.io/badge/Inference_Latency-18.7ms_(53.5_FPS)-blue.svg)](reports/EXPERIMENT_ANALYTICS.md)
 
-An end-to-end multi-modal perception system engineered for next-generation autonomous driving stacks, tailored directly to the architectural focus areas of the **Zoox Senior Perception Engineer** role:
+An end-to-end multi-modal perception system engineered for next-generation autonomous driving stacks:
 - **Multi-Modal Sensor Fusion**: Cross-attention between Camera visual semantics (RGB) and LiDAR metric spatial features (BEV).
 - **Joint Detection & Tracking (JDT)**: Persistent track query embeddings carried across sequential video frames for unified detection and temporal association without separate Kalman filtering.
 - **Aleatoric Uncertainty Quantification**: Gaussian Negative Log-Likelihood (NLL) loss predicting spatial and kinematic covariances $\mathbf{\Sigma} = \text{diag}(\sigma_x^2, \sigma_y^2, \dots)$ to capture sensor noise and occlusion.
@@ -31,11 +31,30 @@ An end-to-end multi-modal perception system engineered for next-generation auton
                                                                  │
          ┌───────────────────────────────────────┬───────────────┴───────────────────────┐
          ▼                                       ▼                                       ▼
-  [ 3D Bounding Box Head ]              [ Aleatoric Uncertainty Head ]          [ Zoox Planner Interface ]
+  [ 3D Bounding Box Head ]              [ Aleatoric Uncertainty Head ]          [ Downstream Planner Interface ]
   • Mean: μ = (x, y, z, dx, dy, dz, θ)   • Covariance: log(σ²)                   • 64-d Semantic Latent Embedding
   • Optimized via Gaussian NLL          • Scaled via Negative Log-Likelihood     • Encapsulates appearance, motion intent,
                                           for downstream confidence weighting      and state uncertainty for trajectory prediction
 ```
+
+---
+
+## Dataset & Sensor Modalities
+
+This project utilizes the **KITTI Vision Benchmark Suite** sensor suite and data format, specifically modeled after the [KITTI Tracking Benchmark](http://www.cvlibs.net/datasets/kitti/eval_tracking.php) and [KITTI 3D Object Detection Benchmark](http://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=3d) (Karlsruhe Institute of Technology & Toyota Technological Institute at Chicago, Geiger et al.).
+
+### Sensor Specifications & Coordinate Systems:
+- **RGB Camera (Camera 2)**: 1392x512 native resolution (rectified and downsampled to 512x280 for real-time inference), acquired at 10 Hz. Captures dense semantic features, surface appearance, lane context, and visual classification cues.
+- **LiDAR Scanner (Velodyne HDL-64E)**: 64 laser beams spinning at 10 Hz (~100,000 points per full revolution). Captures metric 3D point clouds with calibrated attributes `[x, y, z, reflectance]`.
+- **Rigid Geometric Calibration**:
+  - Camera projection matrix: $P_2 \in \mathbb{R}^{3 \times 4}$
+  - Rectification rotation matrix: $R0_{\text{rect}} \in \mathbb{R}^{3 \times 3}$
+  - Velodyne-to-Camera extrinsic transformation: $Tr_{\text{velo} \to \text{cam}} \in \mathbb{R}^{3 \times 4}$
+
+### Data Volume & Sequence Configuration:
+- **Sequence Length**: 100 continuous sequential multi-modal driving frames (representing 10 seconds of uninterrupted driving at 10 Hz) featuring dynamic moving traffic (Cars, Pedestrians, Cyclists).
+- **Ground Truth Annotations**: Frame-accurate 3D bounding boxes $[x, y, z, dx, dy, dz, \text{yaw}]$, 2D bounding boxes $[u_1, v_1, u_2, v_2]$, continuous multi-frame trajectory tracklet IDs, and observation angles $\alpha$.
+- **Automated Fallback & Deterministic Generator**: Includes a built-in deterministic multi-modal generator (`KITTITrackingDataset`) providing calibrated camera perspectives, Velodyne ground-plane and actor LiDAR reflections, and dynamic trajectory states for reproducible offline testing, CI/CD, and rapid hyperparameter search without external network friction.
 
 ---
 
@@ -57,9 +76,9 @@ An end-to-end multi-modal perception system engineered for next-generation auton
 
 The pipeline generates an end-to-end multi-panel diagnostic and calibration suite for sensor and downstream model verification:
 
-### 1. Multi-Modal 3D Perception & Zoox Planner Interface
+### 1. Multi-Modal 3D Perception & Downstream Planner Interface
 - **Camera Sensor Overlay**: Calibrated LiDAR depth points projected onto the RGB camera stream with **3D wireframe bounding boxes (8 vertices, 12 edges, heading indicators)**.
-- **Bird’s-Eye-View (BEV) Radar**: Ego vehicle trajectory, actor trails, velocity vectors, and **1-sigma & 2-sigma orange covariance uncertainty ellipses** for the Zoox Motion Planner.
+- **Bird’s-Eye-View (BEV) Radar**: Ego vehicle trajectory, actor trails, velocity vectors, and **1-sigma & 2-sigma orange covariance uncertainty ellipses** for downstream motion planning.
 - **64-d Planner Latent Semantic Space**: 2D PCA projection of object latents demonstrating clear clustering of vehicular, pedestrian, and cyclist intents.
 
 ![Perception Diagnostic](reports/visualizations/tracking_uncertainty_demo.png)
